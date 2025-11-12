@@ -1,65 +1,77 @@
-import Image from "next/image";
+'use client';
+import Navbar from '@/components/Navbar'
+import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import React from 'react'
+import { UserPlus, Users, Edit, Trash2, Search } from 'lucide-react'
 
-export default function Home() {
+function Page() {
+  const router = useRouter()
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <>
+      <Navbar />
+      <div className="min-h-screen bg-gradient-to-br from-purple-100 via-indigo-50 to-blue-100 flex flex-col items-center justify-center p-10">
+        <div className="text-center mb-10">
+          <h1 className="text-5xl font-extrabold text-purple-700 drop-shadow-sm">
+            Welcome to the Patient Management Portal
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-gray-600 mt-3 text-lg">
+            Manage patient records, update details, and ensure smooth healthcare management.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 w-full max-w-5xl">
+          <div
+            onClick={() => router.push('/create')}
+            className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition cursor-pointer"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <UserPlus className="text-purple-600 w-10 h-10 mb-4" />
+            <h2 className="text-xl font-bold mb-2 text-gray-800">Add New Patient</h2>
+            <p className="text-gray-600">Register a new patient in the system with essential details.</p>
+          </div>
+        
+
+          {/* Card 2 */}
+          <div onClick={() => router.push('/view')} className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+            <Users className="text-blue-600 w-10 h-10 mb-4" />
+            <h2 className="text-xl font-bold mb-2 text-gray-800">View All Patients</h2>
+            <p className="text-gray-600">Browse and search patient records easily.</p>
+          </div>
+
+          {/* Card 3 */}
+          <div onClick={() => router.push('/edit')} className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+            <Edit className="text-green-600 w-10 h-10 mb-4" />
+            <h2 className="text-xl font-bold mb-2 text-gray-800">Edit Information</h2>
+            <p className="text-gray-600">Update patient data and medical information.</p>
+          </div>
+
+          {/* Card 4 */}
+          <div onClick={() => router.push('/delete')} className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+            <Trash2 className="text-red-600 w-10 h-10 mb-4" />
+            <h2 className="text-xl font-bold mb-2 text-gray-800">Delete Record</h2>
+            <p className="text-gray-600">Remove outdated or duplicate patient records safely.</p>
+          </div>
+
+          {/* Card 5 */}
+          <div onClick={() => router.push('/retrieve')} className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+            <Search className="text-yellow-500 w-10 h-10 mb-4" />
+            <h2 className="text-xl font-bold mb-2 text-gray-800">Retrieve Data</h2>
+            <p className="text-gray-600">Quickly retrieve patient information using ID or name.</p>
+          </div>
         </div>
-      </main>
-    </div>
-  );
+
+        <div className="mt-10">
+          <Image
+            src="/hospital_illustration.png"
+            alt="Hospital Illustration"
+            width={600}
+            height={400}
+            className="rounded-2xl shadow-lg"
+          />
+        </div>
+      </div>
+    </>
+  )
 }
+
+export default Page
